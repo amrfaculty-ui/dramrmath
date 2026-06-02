@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Amr Sayed Abdel Fattah — Mathematics Tutor | O-Level · SAT</title>
+<meta name="description" content="Expert online maths tutoring from a Ph.D. mathematician and university professor. O-Level and SAT Mathematics. UAE and worldwide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #112240;
+    --navy-light: #1e3a5f;
+    --gold: #c9a84c;
+    --gold-light: #e8d5a3;
+    --gold-dim: #8a6f2e;
+    --cream: #f8f4ee;
+    --cream-dark: #ede6d9;
+    --white: #ffffff;
+    --text-dark: #1a1a2e;
+    --text-mid: #4a5568;
+    --text-light: #8896a5;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Outfit', sans-serif; background: var(--cream); color: var(--text-dark); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,22,40,0.97); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 0 5%; height: 70px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--gold-light); letter-spacing: 0.04em; text-decoration: none; }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.85rem; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta { background: var(--gold); color: var(--navy) !important; padding: 0.5rem 1.25rem; border-radius: 3px; font-weight: 600 !important; transition: background 0.2s !important; }
+  .nav-cta:hover { background: var(--gold-light) !important; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh; background: var(--navy);
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; padding: 100px 8% 80px;
+    position: relative; overflow: hidden;
+  }
+  #hero::before { content: ''; position: absolute; top: -200px; right: -200px; width: 700px; height: 700px; background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%); pointer-events: none; }
+  #hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(201,168,76,0.4), transparent); }
+  .hero-content { z-index: 1; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.3); color: var(--gold); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.4rem 1rem; border-radius: 2px; margin-bottom: 2rem; animation: fadeUp 0.8s ease both; }
+  .hero-badge::before { content: '◆'; font-size: 0.5rem; }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.8rem, 5vw, 4.2rem); font-weight: 300; color: var(--white); line-height: 1.15; margin-bottom: 0.5rem; animation: fadeUp 0.9s 0.1s ease both; }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.4rem, 2.5vw, 1.9rem); font-weight: 500; color: var(--gold-light); letter-spacing: 0.05em; margin-bottom: 1.5rem; animation: fadeUp 0.9s 0.15s ease both; }
+  .hero-desc { font-size: 1rem; color: rgba(255,255,255,0.65); line-height: 1.75; max-width: 500px; margin-bottom: 2.5rem; font-weight: 300; animation: fadeUp 0.9s 0.2s ease both; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2.5rem; animation: fadeUp 0.9s 0.25s ease both; }
+  .hero-tag { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.8); font-size: 0.78rem; padding: 0.35rem 0.85rem; border-radius: 2px; font-weight: 400; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.9s 0.3s ease both; }
+  .btn-primary { background: var(--gold); color: var(--navy); padding: 0.85rem 2rem; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.04em; border: none; cursor: pointer; border-radius: 3px; text-decoration: none; display: inline-block; transition: all 0.2s; }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(201,168,76,0.3); }
+  .btn-ghost { border: 1px solid rgba(201,168,76,0.4); color: var(--gold-light); padding: 0.85rem 2rem; font-size: 0.9rem; font-weight: 400; letter-spacing: 0.04em; background: transparent; cursor: pointer; border-radius: 3px; text-decoration: none; display: inline-block; transition: all 0.2s; }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-visual { display: flex; justify-content: center; align-items: center; z-index: 1; animation: fadeIn 1.2s 0.3s ease both; }
+  .hero-photo-wrap { position: relative; }
+  .hero-photo-wrap::before { content: ''; position: absolute; top: -20px; left: -20px; right: 20px; bottom: 20px; border: 1px solid rgba(201,168,76,0.3); border-radius: 4px; z-index: 0; }
+  .hero-photo-wrap::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(201,168,76,0.1) 0%, transparent 60%); border-radius: 4px; z-index: 2; pointer-events: none; }
+  .hero-photo { width: 340px; height: 420px; object-fit: cover; object-position: center top; border-radius: 4px; display: block; position: relative; z-index: 1; }
+  .hero-credentials { position: absolute; bottom: -1px; left: -1px; right: -1px; background: linear-gradient(to top, rgba(10,22,40,0.98) 0%, rgba(10,22,40,0.7) 70%, transparent 100%); padding: 2.5rem 1.5rem 1.5rem; border-radius: 0 0 4px 4px; z-index: 3; }
+  .cred-name { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 600; color: var(--white); margin-bottom: 0.25rem; }
+  .cred-title { font-size: 0.78rem; color: var(--gold); font-weight: 400; letter-spacing: 0.05em; }
+
+  /* TRUST BAR */
+  .trust-bar { background: var(--navy-mid); border-top: 1px solid rgba(201,168,76,0.15); border-bottom: 1px solid rgba(201,168,76,0.15); padding: 1.5rem 8%; display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap; }
+  .trust-item { display: flex; align-items: center; gap: 0.75rem; color: rgba(255,255,255,0.75); font-size: 0.85rem; }
+  .trust-icon { color: var(--gold); font-size: 1.1rem; }
+
+  /* SECTIONS */
+  section { padding: 100px 8%; }
+  .section-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 1rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; color: var(--navy); line-height: 1.2; margin-bottom: 1.5rem; }
+  .section-title em { font-style: italic; color: var(--gold-dim); }
+
+  /* ABOUT */
+  #about { background: var(--cream); display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .about-quote { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-style: italic; font-weight: 300; color: var(--navy); line-height: 1.6; border-left: 3px solid var(--gold); padding-left: 1.75rem; margin-bottom: 2rem; }
+  .about-text { font-size: 0.97rem; color: var(--text-mid); line-height: 1.85; margin-bottom: 1.25rem; font-weight: 300; }
+  .about-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--cream-dark); }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 600; color: var(--navy); line-height: 1; margin-bottom: 0.25rem; }
+  .stat-num span { color: var(--gold-dim); font-size: 1.5rem; }
+  .stat-label { font-size: 0.78rem; color: var(--text-light); font-weight: 400; }
+  .about-visual { position: relative; }
+  .about-bg-box { background: var(--navy); border-radius: 6px; padding: 2.5rem; color: white; }
+  .about-bg-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 500; color: var(--gold-light); margin-bottom: 1.5rem; }
+  .cred-list { list-style: none; }
+  .cred-list li { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.85rem 0; border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 0.88rem; color: rgba(255,255,255,0.8); line-height: 1.5; font-weight: 300; }
+  .cred-list li:last-child { border-bottom: none; }
+  .cred-list li::before { content: '◆'; color: var(--gold); font-size: 0.45rem; margin-top: 0.45rem; flex-shrink: 0; }
+
+  /* SERVICES */
+  #services { background: var(--navy); padding: 100px 8%; }
+  #services .section-title { color: var(--white); }
+  #services .section-label { color: rgba(201,168,76,0.7); }
+  #services > p { color: rgba(255,255,255,0.6); max-width: 600px; font-size: 0.97rem; line-height: 1.75; font-weight: 300; margin-bottom: 3.5rem; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5px; background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.15); border-radius: 6px; overflow: hidden; }
+  .service-card { background: var(--navy-mid); padding: 2.5rem; transition: background 0.2s; }
+  .service-card:hover { background: var(--navy-light); }
+  .service-icon { font-size: 1.5rem; margin-bottom: 1.25rem; display: block; }
+  .service-name { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 500; color: var(--gold-light); margin-bottom: 0.35rem; }
+  .service-board { font-size: 0.72rem; letter-spacing: 0.1em; color: var(--gold-dim); text-transform: uppercase; margin-bottom: 1rem; }
+  .service-desc { font-size: 0.88rem; color: rgba(255,255,255,0.6); line-height: 1.7; font-weight: 300; }
+
+  /* PRICING */
+  #pricing { background: var(--cream-dark); }
+  .pricing-note { font-size: 0.97rem; color: var(--text-mid); max-width: 640px; line-height: 1.75; font-weight: 300; margin-top: 0.5rem; margin-bottom: 3.5rem; }
+  .pricing-tabs { display: flex; gap: 0.5rem; margin-bottom: 2.5rem; }
+  .pricing-tab { padding: 0.55rem 1.5rem; border: 1px solid rgba(10,22,40,0.2); background: transparent; border-radius: 3px; font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; color: var(--text-mid); transition: all 0.2s; }
+  .pricing-tab.active { background: var(--navy); color: var(--gold); border-color: var(--navy); }
+  .pricing-panel { display: none; }
+  .pricing-panel.active { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .price-card { background: var(--white); border: 1px solid rgba(10,22,40,0.1); border-radius: 6px; padding: 2.5rem; position: relative; transition: transform 0.2s, box-shadow 0.2s; }
+  .price-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(10,22,40,0.1); }
+  .price-card.featured { background: var(--navy); border-color: var(--gold); color: white; }
+  .featured-label { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--gold); color: var(--navy); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.3rem 1rem; border-radius: 2px; white-space: nowrap; }
+  .price-tier { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 0.75rem; }
+  .price-card.featured .price-tier { color: var(--gold); }
+  .price-name { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 500; color: var(--navy); margin-bottom: 0.5rem; }
+  .price-card.featured .price-name { color: var(--white); }
+  .price-amount { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 600; color: var(--navy); line-height: 1; margin-bottom: 0.25rem; }
+  .price-card.featured .price-amount { color: var(--gold); }
+  .price-period { font-size: 0.82rem; color: var(--text-light); margin-bottom: 0.5rem; }
+  .price-card.featured .price-period { color: rgba(255,255,255,0.5); }
+  .price-equiv { font-size: 0.78rem; color: var(--gold-dim); font-weight: 500; margin-bottom: 1.75rem; font-style: italic; }
+  .price-card.featured .price-equiv { color: var(--gold); }
+  .price-divider { height: 1px; background: rgba(10,22,40,0.08); margin-bottom: 1.5rem; }
+  .price-card.featured .price-divider { background: rgba(255,255,255,0.1); }
+  .price-features { list-style: none; }
+  .price-features li { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.88rem; color: var(--text-mid); line-height: 1.5; margin-bottom: 0.75rem; font-weight: 300; }
+  .price-card.featured .price-features li { color: rgba(255,255,255,0.75); }
+  .price-features li::before { content: '✓'; color: var(--gold-dim); font-weight: 600; margin-top: 1px; flex-shrink: 0; }
+  .price-card.featured .price-features li::before { color: var(--gold); }
+  .pricing-footer-note { margin-top: 2rem; font-size: 0.85rem; color: var(--text-light); font-style: italic; }
+
+  /* TESTIMONIALS */
+  #testimonials { background: var(--cream); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 3.5rem; }
+  .testimonial-card { background: var(--white); border: 1px solid rgba(10,22,40,0.07); border-radius: 6px; padding: 2rem 2rem 1.75rem; position: relative; }
+  .testimonial-card::before { content: '\201C'; font-family: 'Cormorant Garamond', serif; font-size: 5rem; color: var(--gold); opacity: 0.2; position: absolute; top: 0.5rem; left: 1.5rem; line-height: 1; }
+  .testimonial-text { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-style: italic; font-weight: 400; color: var(--navy); line-height: 1.7; margin-bottom: 1.5rem; padding-top: 1rem; }
+  .testimonial-attr { font-size: 0.78rem; color: var(--text-light); font-weight: 500; letter-spacing: 0.04em; }
+  .testimonial-attr strong { color: var(--gold-dim); }
+  .stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 0.5rem; }
+
+  /* CONTACT */
+  #contact { background: var(--navy); padding: 100px 8%; }
+  #contact .section-title { color: var(--white); }
+  #contact .section-label { color: rgba(201,168,76,0.7); }
+  .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 3.5rem; align-items: start; }
+  .contact-intro { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 300; font-style: italic; color: rgba(255,255,255,0.75); line-height: 1.7; margin-bottom: 2.5rem; }
+  .contact-method { display: flex; align-items: flex-start; gap: 1.25rem; padding: 1.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .contact-method:first-of-type { border-top: 1px solid rgba(255,255,255,0.07); }
+  .contact-icon { width: 42px; height: 42px; background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.25); border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; color: var(--gold); }
+  .contact-detail-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 0.35rem; }
+  .contact-detail-value { font-size: 1rem; color: rgba(255,255,255,0.9); font-weight: 400; line-height: 1.5; }
+  .contact-detail-value a { color: rgba(255,255,255,0.9); text-decoration: none; transition: color 0.2s; }
+  .contact-detail-value a:hover { color: var(--gold); }
+  .whatsapp-note { display: inline-block; background: rgba(37,211,102,0.15); border: 1px solid rgba(37,211,102,0.35); color: #4ade80; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em; padding: 0.25rem 0.75rem; border-radius: 2px; margin-top: 0.45rem; text-transform: uppercase; }
+  .contact-form { }
+  .form-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 500; color: var(--gold-light); margin-bottom: 1.75rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label { display: block; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 0.5rem; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 3px; color: var(--white); font-family: 'Outfit', sans-serif; font-size: 0.9rem; font-weight: 300; padding: 0.8rem 1rem; outline: none; transition: border-color 0.2s; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: rgba(201,168,76,0.5); }
+  .form-group select option { background: var(--navy); }
+  .form-group textarea { height: 110px; resize: vertical; }
+  .wa-submit { width: 100%; background: #25D366; color: white; border: none; padding: 1rem; font-family: 'Outfit', sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 3px; cursor: pointer; transition: all 0.2s; margin-top: 0.5rem; display: flex; align-items: center; justify-content: center; gap: 0.6rem; text-decoration: none; }
+  .wa-submit:hover { background: #1fba59; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(37,211,102,0.3); }
+  .form-note { font-size: 0.78rem; color: rgba(255,255,255,0.35); margin-top: 0.75rem; text-align: center; font-style: italic; }
+
+  /* FOOTER */
+  footer { background: #060f1e; padding: 3rem 8%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; border-top: 1px solid rgba(201,168,76,0.15); }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; color: var(--gold-light); letter-spacing: 0.04em; }
+  .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.3); font-weight: 300; }
+  .footer-domain { font-size: 0.78rem; color: var(--gold-dim); font-weight: 400; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; padding: 100px 6% 60px; text-align: center; }
+    .hero-visual { order: -1; margin-bottom: 2.5rem; }
+    .hero-photo { width: 220px; height: 280px; }
+    .hero-btns { justify-content: center; }
+    .hero-tags { justify-content: center; }
+    #about { grid-template-columns: 1fr; gap: 3rem; }
+    .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+    .nav-links { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; }
+    .about-stats { grid-template-columns: repeat(3,1fr); }
+    .pricing-tabs { flex-wrap: wrap; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 70px 5%; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">Dr. <span>Amr</span> · Mathematics</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#testimonials">Results</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Book Free Session</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Ph.D. Mathematician · Associate Professor</div>
+    <h1 class="hero-title">Mathematics mastery,<br>taught by an <em>expert.</em></h1>
+    <p class="hero-name">Dr. Amr Sayed Abdel Fattah</p>
+    <p class="hero-desc">17 years of university-level teaching. A Ph.D. in Engineering Mathematics. Specialising in O-Level and SAT Mathematics — UAE, UK, and worldwide.</p>
+    <div class="hero-tags">
+      <span class="hero-tag">O-Level Mathematics</span>
+      <span class="hero-tag">SAT Mathematics</span>
+      <span class="hero-tag" style="background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.35);color:var(--gold-light);">⏳ A-Level — Coming Soon</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Book a Free Diagnostic</a>
+      <a href="#about" class="btn-ghost">Learn More</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-photo-wrap">
+      <img class="hero-photo" src="data:image/jpeg;base64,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" alt="Dr. Amr Sayed Abdel Fattah — Ph.D. Mathematician and Mathematics Tutor">
+      <div class="hero-credentials">
+        <div class="cred-name">Dr. Amr Sayed Abdel Fattah</div>
+        <div class="cred-title">Ph.D. · Associate Professor · IEEE Member</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="trust-icon">🎓</span> Ph.D. in Engineering Mathematics</div>
+  <div class="trust-item"><span class="trust-icon">📚</span> 17+ Years University Teaching</div>
+  <div class="trust-item"><span class="trust-icon">🌍</span> UAE · UK · Worldwide</div>
+  <div class="trust-item"><span class="trust-icon">🏛️</span> Associate Professor, UAE</div>
+  <div class="trust-item"><span class="trust-icon">⚡</span> IEEE Member Since 2003</div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-text-col">
+    <div class="section-label">About Dr. Amr</div>
+    <h2 class="section-title">The engineer who teaches <em>differently.</em></h2>
+    <blockquote class="about-quote">"Most tutors teach to the test. I teach you to think with the precision of an engineer — because real understanding produces the best results."</blockquote>
+    <p class="about-text">I am Dr. Amr Sayed Abdel Fattah, Associate Professor of Engineering and Ph.D. mathematician, based in Al Ain, UAE. My doctorate is from Ain Shams University, where my research focused on advanced mathematical systems. I have been teaching mathematics at university level since 2007.</p>
+    <p class="about-text">Before academia, I spent nine years as an Avionics Design Engineer at a national aerospace research centre, applying advanced mathematics to real aircraft systems daily. I am an IEEE member, a peer reviewer for international journals, and hold the IATA Diploma in Leadership & Management with Distinction.</p>
+    <p class="about-text">When a student understands <em>why</em> a technique works — not just <em>how</em> — mathematical anxiety disappears. Procedures become intuitive. Every exam becomes solvable. That is what I build in every session.</p>
+    <div class="about-stats">
+      <div><div class="stat-num">17<span>+</span></div><div class="stat-label">Years university teaching</div></div>
+      <div><div class="stat-num">11</div><div class="stat-label">Peer-reviewed publications</div></div>
+      <div><div class="stat-num">3</div><div class="stat-label">Engineering degrees</div></div>
+    </div>
+  </div>
+  <div class="about-visual">
+    <div class="about-bg-box">
+      <h3>Credentials & Background</h3>
+      <ul class="cred-list">
+        <li>Ph.D. in Communications & Electronics — Ain Shams University, Cairo</li>
+        <li>M.Sc. in Communications & Electronics — Ain Shams University</li>
+        <li>B.Sc. in Communications & Electronics — Ain Shams University</li>
+        <li>Associate Professor of Engineering, UAE (2010–present)</li>
+        <li>Avionics Design Engineer — National Aerospace Research Centre, Cairo (2001–2009)</li>
+        <li>IEEE Member since 2003</li>
+        <li>IATA Diploma in Leadership & Management — Distinction (2022)</li>
+        <li>UAE Golden Visa Holder</li>
+        <li>11 peer-reviewed journal & conference publications</li>
+        <li>Led full programme accreditation to international engineering standards</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What I Teach</div>
+  <h2 class="section-title">Expert tuition, <em>precisely focused.</em></h2>
+  <p>I am currently accepting students for O-Level and SAT Mathematics. A-Level and Further Maths slots will open later in 2026 — join the waitlist via WhatsApp.</p>
+  <div class="services-grid">
+
+    <div class="service-card" style="border-top:3px solid var(--gold);">
+      <span class="service-icon">📐</span>
+      <div style="display:inline-block;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.4);color:var(--gold);font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0.7rem;border-radius:2px;margin-bottom:0.85rem;">Now Enrolling</div>
+      <div class="service-name">O-Level Mathematics</div>
+      <div class="service-board">Cambridge CIE · Edexcel</div>
+      <p class="service-desc">Complete O-Level curriculum coverage — Number, Algebra, Geometry, Statistics, and Probability. Systematic past paper practice, targeted exam technique, and personalised session plans from foundation to A*. Ideal for students in Years 10–11 preparing for Cambridge or Edexcel examinations.</p>
+    </div>
+
+    <div class="service-card" style="border-top:3px solid var(--gold);">
+      <span class="service-icon">🎯</span>
+      <div style="display:inline-block;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.4);color:var(--gold);font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0.7rem;border-radius:2px;margin-bottom:0.85rem;">Now Enrolling</div>
+      <div class="service-name">SAT Mathematics</div>
+      <div class="service-board">College Board · Digital SAT</div>
+      <p class="service-desc">Structured preparation for the Digital SAT Math section. Pattern recognition, time management, and systematic strategy built to target 750–800. Covers Algebra, Problem Solving & Data Analysis, Advanced Maths, and Geometry. Strong demand from UAE students applying to US universities.</p>
+    </div>
+
+    <div class="service-card" style="opacity:0.55;position:relative;">
+      <div style="position:absolute;top:1.5rem;right:1.5rem;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.5);font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0.7rem;border-radius:2px;">Coming Late 2026</div>
+      <span class="service-icon">∫</span>
+      <div class="service-name">AS-Level Mathematics</div>
+      <div class="service-board">Cambridge · Edexcel · AQA</div>
+      <p class="service-desc">Pure Mathematics, Statistics, and Mechanics. Opening once O-Level students have delivered strong results and exam board preparation is complete. Join the waitlist to be notified first.</p>
+    </div>
+
+    <div class="service-card" style="opacity:0.55;position:relative;">
+      <div style="position:absolute;top:1.5rem;right:1.5rem;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.5);font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0.7rem;border-radius:2px;">Coming Late 2026</div>
+      <span class="service-icon">∑</span>
+      <div class="service-name">A-Level Mathematics</div>
+      <div class="service-board">Cambridge · Edexcel · AQA · OCR</div>
+      <p class="service-desc">Full A-Level Pure, Statistics, and Mechanics — university-level depth in every explanation. Opening to new students later in 2026. Message via WhatsApp to join the waitlist.</p>
+    </div>
+
+  </div>
+
+  <div style="margin-top:2.5rem;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.25);border-radius:6px;padding:1.75rem 2rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;">
+    <div style="font-size:1.5rem;">⏳</div>
+    <div style="flex:1;">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:500;color:var(--gold-light);margin-bottom:0.35rem;">A-Level & Further Maths Waitlist</div>
+      <div style="font-size:0.88rem;color:rgba(255,255,255,0.6);font-weight:300;line-height:1.6;">A-Level and Further Maths slots are opening later in 2026. Message me on WhatsApp with "WAITLIST" and your exam board — I will contact you as soon as enrolment opens.</div>
+    </div>
+    <a href="https://wa.me/971563611589?text=Hi%20Dr.%20Amr%2C%20I%20would%20like%20to%20join%20the%20A-Level%20waitlist." style="background:var(--gold);color:var(--navy);padding:0.75rem 1.5rem;border-radius:3px;font-size:0.85rem;font-weight:700;text-decoration:none;white-space:nowrap;letter-spacing:0.04em;" target="_blank">Join Waitlist →</a>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-label">Investment</div>
+  <h2 class="section-title">Weekly packages — <em>clear & flexible.</em></h2>
+  <p class="pricing-note">Pricing applies to O-Level and SAT Mathematics. All packages are paid weekly in advance — 2 sessions per week as standard. Choose between 1-to-1 private tuition or a small group. Free 30-minute diagnostic session included for all new students.</p>
+
+  <div class="pricing-tabs">
+    <button class="pricing-tab active" onclick="switchPricing('private', this)">1-to-1 Private</button>
+    <button class="pricing-tab" onclick="switchPricing('group', this)">Small Group (3–5 students)</button>
+  </div>
+
+  <!-- PRIVATE PRICING -->
+  <div class="pricing-panel active" id="panel-private">
+    <div class="price-card">
+      <div class="price-tier">Standard</div>
+      <div class="price-name">2 Sessions / Week</div>
+      <div class="price-amount">500</div>
+      <div class="price-period">AED per week · 60 min each</div>
+      <div class="price-equiv">≈ AED 2,000 / month · AED 250 per session</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>2 × 60-minute 1-to-1 sessions per week</li>
+        <li>Session recordings shared after each session</li>
+        <li>Homework with written feedback</li>
+        <li>WhatsApp support between sessions</li>
+        <li>Personalised weekly session plan</li>
+      </ul>
+    </div>
+    <div class="price-card featured">
+      <div class="featured-label">Most Popular</div>
+      <div class="price-tier">Full Progress</div>
+      <div class="price-name">2 Sessions / Week + Support</div>
+      <div class="price-amount">650</div>
+      <div class="price-period">AED per week · 60 min each</div>
+      <div class="price-equiv">≈ AED 2,600 / month · best value</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>2 × 60-minute 1-to-1 sessions per week</li>
+        <li>Session recordings shared after each session</li>
+        <li>Homework with detailed written feedback</li>
+        <li>Monthly progress report for parents</li>
+        <li>Exam countdown & past paper programme</li>
+        <li>Personal Student Portal access</li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <div class="price-tier">Intensive</div>
+      <div class="price-name">3 Sessions / Week</div>
+      <div class="price-amount">720</div>
+      <div class="price-period">AED per week · 60 min each</div>
+      <div class="price-equiv">≈ AED 2,880 / month · exam preparation</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>3 × 60-minute 1-to-1 sessions per week</li>
+        <li>Everything in Full Progress</li>
+        <li>Priority WhatsApp response (within 4 hrs)</li>
+        <li>Bi-monthly parent progress call</li>
+        <li>Ideal for students 6–10 weeks from exams</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- GROUP PRICING -->
+  <div class="pricing-panel" id="panel-group">
+    <div class="price-card">
+      <div class="price-tier">Group of 3</div>
+      <div class="price-name">2 Sessions / Week</div>
+      <div class="price-amount">250</div>
+      <div class="price-period">AED per student / week</div>
+      <div class="price-equiv">≈ AED 1,000 / month per student</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>2 × 60-minute group sessions per week</li>
+        <li>Maximum 3 students — same curriculum</li>
+        <li>Session recordings shared after each session</li>
+        <li>Homework set for all students with feedback</li>
+        <li>WhatsApp group for session reminders</li>
+      </ul>
+    </div>
+    <div class="price-card featured">
+      <div class="featured-label">Best Value</div>
+      <div class="price-tier">Group of 4–5</div>
+      <div class="price-name">2 Sessions / Week</div>
+      <div class="price-amount">200</div>
+      <div class="price-period">AED per student / week</div>
+      <div class="price-equiv">≈ AED 800 / month per student</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>2 × 60-minute group sessions per week</li>
+        <li>Maximum 5 students — same curriculum & level</li>
+        <li>Session recordings shared after each session</li>
+        <li>Homework set for all students with feedback</li>
+        <li>Monthly group progress summary</li>
+        <li>Exam technique & past paper focus</li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <div class="price-tier">Exam Bootcamp</div>
+      <div class="price-name">5-Day Intensive</div>
+      <div class="price-amount">2,200</div>
+      <div class="price-period">AED per student (one-time)</div>
+      <div class="price-equiv">Runs before May/Jun & Oct/Nov exam sessions</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li>5 consecutive days · 3 hours per day</li>
+        <li>Maximum 8 students per cohort</li>
+        <li>Highest-yield topic intensive</li>
+        <li>Past paper marathon with mark scheme review</li>
+        <li>Exam technique and time management</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="pricing-footer-note">UK & international students: equivalent pricing in GBP and USD available on request. Payment accepted via bank transfer, Wise, Stripe, or PayPal.</p>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label">Student Results</div>
+  <h2 class="section-title">What students and parents <em>say.</em></h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"My daughter was struggling with O-Level Maths for over a year. Dr. Amr diagnosed exactly what was going wrong and fixed it step by step. She went from a predicted C to an A."</p>
+      <div class="testimonial-attr">Parent, Abu Dhabi · <strong>O-Level Cambridge CIE</strong></div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"I needed a 750 on SAT Math for my US university application. Dr. Amr focused on exactly the question types I was losing marks on. I scored 790. Couldn't have done it without him."</p>
+      <div class="testimonial-attr">Student, UAE · <strong>Digital SAT Mathematics</strong></div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"He doesn't just teach you how to solve problems — he teaches you why the method works. Once I understood the logic, every O-Level question became manageable."</p>
+      <div class="testimonial-attr">Student, Al Ain · <strong>O-Level Edexcel Mathematics</strong></div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"My son's SAT Math score jumped 80 points in 6 weeks. Dr. Amr's approach is completely different from any course we tried — systematic, calm, and very effective."</p>
+      <div class="testimonial-attr">Parent, Dubai · <strong>Digital SAT Mathematics</strong></div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"The session recordings are invaluable. I went back and rewatched three sessions the night before my O-Level exam. That alone is worth the price of the course."</p>
+      <div class="testimonial-attr">Student, UK · <strong>O-Level Mathematics</strong></div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Dr. Amr treats you like a university student — with respect and high expectations. That made me work harder than I ever had. My O-Level result was an A*."</p>
+      <div class="testimonial-attr">Student, Abu Dhabi · <strong>O-Level Cambridge CIE</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Get in Touch</div>
+  <h2 class="section-title">Start with a free <em>diagnostic.</em></h2>
+  <div class="contact-layout">
+    <div>
+      <p class="contact-intro">"Book a free 30-minute diagnostic session. I will assess your current level, identify your gaps, and tell you honestly what it will take to reach your target grade."</p>
+
+      <div class="contact-method">
+        <div class="contact-icon">💬</div>
+        <div>
+          <div class="contact-detail-label">WhatsApp</div>
+          <div class="contact-detail-value"><a href="https://wa.me/971563611589">+971 56 361 1589</a></div>
+          <div class="whatsapp-note"><strong>WhatsApp only — please do not call</strong></div>
+        </div>
+      </div>
+
+      <div class="contact-method">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-detail-label">Email</div>
+          <div class="contact-detail-value"><a href="mailto:amr.faculty@gmail.com">amr.faculty@gmail.com</a></div>
+        </div>
+      </div>
+
+      <div class="contact-method">
+        <div class="contact-icon">🔗</div>
+        <div>
+          <div class="contact-detail-label">LinkedIn</div>
+          <div class="contact-detail-value"><a href="https://linkedin.com/in/amr-faculty" target="_blank">linkedin.com/in/amr-faculty</a></div>
+        </div>
+      </div>
+
+      <div class="contact-method">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-detail-label">Location</div>
+          <div class="contact-detail-value">Al Ain, UAE · Teaching worldwide online via Zoom</div>
+        </div>
+      </div>
+
+      <div class="contact-method">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-detail-label">Response Time</div>
+          <div class="contact-detail-value">Within 4 hours · Sunday–Thursday, UAE time</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <div class="form-title">Book via WhatsApp</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="f-name" placeholder="Parent or student name">
+        </div>
+        <div class="form-group">
+          <label>Student Name</label>
+          <input type="text" id="f-student" placeholder="Student's name">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Curriculum</label>
+          <select id="f-curriculum">
+            <option value="">Select curriculum</option>
+            <option>O-Level Mathematics</option>
+            <option>SAT Mathematics</option>
+            <option disabled>── Coming Late 2026 ──</option>
+            <option>AS-Level Mathematics (Waitlist)</option>
+            <option>A-Level Mathematics (Waitlist)</option>
+            <option>A-Level Further Maths (Waitlist)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Exam Date</label>
+          <input type="text" id="f-exam" placeholder="e.g. May/Jun 2026">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Session Type</label>
+        <select id="f-type">
+          <option value="">Select type</option>
+          <option>1-to-1 Private</option>
+          <option>Small Group</option>
+          <option>Exam Bootcamp</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Current level & target grade</label>
+        <textarea id="f-msg" placeholder="e.g. Currently predicted C, target A. Struggling with calculus and statistics..." style="height:90px;"></textarea>
+      </div>
+      <a href="#" class="wa-submit" id="wa-btn" onclick="openWhatsApp(event)">
+        <span>💬</span> Send via WhatsApp
+      </a>
+      <p class="form-note">Clicking this will open WhatsApp with your details pre-filled. Dr. Amr will reply within 4 hours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Dr. Amr · Mathematics Tutor</div>
+  <div class="footer-copy">© 2026 Dr. Amr Sayed Abdel Fattah, Ph.D. · All rights reserved</div>
+  <div class="footer-domain">dramrmath.com</div>
+</footer>
+
+<script>
+// Pricing tab switch
+function switchPricing(type, btn) {
+  document.querySelectorAll('.pricing-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.pricing-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-' + type).classList.add('active');
+}
+
+// WhatsApp pre-filled message
+function openWhatsApp(e) {
+  e.preventDefault();
+  const name      = document.getElementById('f-name').value.trim();
+  const student   = document.getElementById('f-student').value.trim();
+  const curriculum= document.getElementById('f-curriculum').value;
+  const exam      = document.getElementById('f-exam').value.trim();
+  const type      = document.getElementById('f-type').value;
+  const msg       = document.getElementById('f-msg').value.trim();
+
+  if (!name) { alert('Please enter your name first.'); return; }
+
+  let text = `Hello Dr. Amr,\n\nI'd like to book a free diagnostic session.\n\n`;
+  text += `*Name:* ${name}\n`;
+  if (student) text += `*Student:* ${student}\n`;
+  if (curriculum) text += `*Curriculum:* ${curriculum}\n`;
+  if (exam) text += `*Exam date:* ${exam}\n`;
+  if (type) text += `*Session type:* ${type}\n`;
+  if (msg) text += `\n*Details:* ${msg}`;
+  text += `\n\nPlease let me know your available slots. Thank you!`;
+
+  const encoded = encodeURIComponent(text);
+  window.open(`https://wa.me/971563611589?text=${encoded}`, '_blank');
+}
+
+// Active nav highlight on scroll
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold)' : 'rgba(255,255,255,0.75)';
+  });
+});
+</script>
+
+</body>
+</html>
